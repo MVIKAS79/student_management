@@ -1,0 +1,167 @@
+:root {
+    --ink: #14263b;
+    --muted: #4c5d70;
+    --canvas: #f4f7fb;
+    --line: #d7e0ea;
+    --blue: #174f81;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: system-ui, "Segoe UI", sans-serif;
+    line-height: 1.55;
+}
+
+.container {
+    width: calc(100% - 2rem);
+    max-width: 72rem;
+    padding-inline: 0;
+    margin-inline: auto;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 1;
+    transform: translateY(-110%);
+    padding: .5rem 1rem;
+    background: white;
+    color: var(--blue);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.site-header, .site-footer {
+    background: white;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    padding-block: 1rem;
+}
+
+.site-brand {
+    color: var(--ink);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.module-link {
+    color: var(--blue);
+    font-size: .9rem;
+    font-weight: 650;
+    text-underline-offset: .22em;
+}
+
+.page-content {
+    flex: 1;
+    padding-block: clamp(1.5rem, 5vw, 3.5rem) 3rem;
+}
+
+.welcome {
+    padding: clamp(1.5rem, 6vw, 4rem);
+    border-radius: 1.25rem;
+    background: linear-gradient(120deg, #102741, #1f4e76);
+    color: white;
+    margin-bottom: clamp(2rem, 5vw, 3.25rem);
+}
+
+.welcome h1 {
+    max-width: 22ch;
+    margin: 0 0 1rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5.5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+.welcome p {
+    max-width: 53ch;
+    margin: 0;
+    color: #e0eaf5;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+#modules h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    font-weight: 750;
+}
+
+.module-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 36rem) {
+    .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+    .module-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.module-card {
+    --module-color: #174f81;
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    border: 1px solid var(--line);
+    border-top: .25rem solid var(--module-color);
+    border-radius: .75rem;
+    background: white;
+    box-shadow: 0 .5rem 1rem rgb(20 38 59 / 5%);
+}
+
+.module-card--subjects { --module-color: #6948a2; }
+.module-card--attendance { --module-color: #18705d; }
+.module-card--performance { --module-color: #99511d; }
+
+.module-card h3 {
+    margin: 0 0 .55rem;
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.module-card p {
+    margin: 0 0 1.2rem;
+    color: var(--muted);
+}
+
+.module-status {
+    margin-top: auto;
+    color: var(--module-color);
+    font-size: .84rem;
+    font-weight: 700;
+}
+
+.site-footer {
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .875rem;
+}

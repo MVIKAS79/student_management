@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="welcome" aria-labelledby="welcome-heading">
+    <h1 id="welcome-heading">Welcome to the Student Management System</h1>
+    <p>This academic workspace will bring student records, subjects, attendance, and marks together as the project develops.</p>
+</section>
+
+<section id="modules" aria-labelledby="modules-heading">
+    <h2 id="modules-heading">Academic modules</h2>
+    <div class="module-grid">
+        {% set modules = [
+            ("students", "Student Management", "Register students, manage their profiles, and search student records."),
+            ("subjects", "Subject Management", "Organize the subjects offered and maintain their details."),
+            ("attendance", "Attendance Tracking", "Record attendance and calculate student attendance percentages."),
+            ("performance", "Academic Performance", "Record marks and monitor academic progress.")
+        ] %}
+        {% for name, title, description in modules %}
+        <article class="card module-card module-card--{{ name }}">
+            <h3>{{ title }}</h3>
+            <p>{{ description }}</p>
+            <span class="module-status">Planned for a later phase</span>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

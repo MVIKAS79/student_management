@@ -36,7 +36,8 @@ app/
   performance/      Academic performance package
   templates/        Base layout and homepage
   static/           CSS and folders for scripts and images
-tests/              Flask fixtures and application tests
+scripts/            Taiga client, backlog validator, and setup CLI
+tests/              Flask tests and mocked Taiga integration tests
 docs/agile/         Assignment scope and Scrum planning
 docs/devops/        DevOps defect log and verification evidence
 config.py           Development, testing, and production profiles
@@ -87,10 +88,10 @@ Open the homepage at `http://127.0.0.1:5000/`. The `GET /health` endpoint return
 ## Run the tests
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest --junitxml=reports/junit.xml
+.\.venv\Scripts\python.exe -m pytest -v --junitxml=reports/junit.xml
 ```
 
-The fixtures instantiate the application with in-memory SQLite and use Flask's test client. The five tests cover startup and extension initialization, the homepage status and title, and the health endpoint status and JSON. The command writes a JUnit-compatible report under `reports/`.
+The five Flask smoke tests use in-memory SQLite and Flask's test client. The Taiga tests use mocked HTTP responses and require no Taiga account. The command writes a JUnit-compatible report under `reports/`.
 
 If Windows denies write access to `.pytest_cache`, run pytest with its cache provider disabled for that run.
 
@@ -99,6 +100,14 @@ If Windows denies write access to `.pytest_cache`, run pytest with its cache pro
 ```
 
 For coverage, add `--cov=app --cov-report=term-missing` to the pytest command.
+
+If Windows denies access to pytest's system temporary directory, use a new workspace-local directory for that run.
+
+```powershell
+$env:PYTEST_ADDOPTS = "--basetemp=reports/taiga-pytest-$([guid]::NewGuid().ToString('N'))"
+.\.venv\Scripts\python.exe -m pytest -v --junitxml=reports/junit.xml
+Remove-Item Env:PYTEST_ADDOPTS
+```
 
 ## Planned Scrum sprints
 
@@ -120,10 +129,22 @@ Phase 2 produced the Scrum planning package for manual Taiga setup. The forecast
 
 ## Current implementation status
 
-Phase 1 includes the Flask factory, the public blueprint, the responsive homepage with planned module cards, the process health check, environment profiles, and the test suite. Authentication, role enforcement, academic workflows, MySQL integration, the GitHub remote, Taiga, and Jenkins are planned for later phases.
+Phase 1 includes the Flask factory, public homepage, health check, configuration profiles, and smoke tests. Git `main` tracks the project on [GitHub](https://github.com/MVIKAS79/student_management). The [Taiga Scrum project](https://tree.taiga.io/project/mvikas79-student-management-system/backlog) was created manually.
 
 After the dependencies were installed, both homepage tests reproduced a Flask-Login error during template rendering. A temporary user loader now returns `None` so visitors use the anonymous user context. The authentication phase will replace it with a database lookup. See the [DevOps bug log](docs/devops/bug-log.md) for the root cause and verification details.
 
-The Phase 2 regression check passed all five existing tests and refreshed `reports/junit.xml`. During Phase 1 stabilization, a live Flask CLI check returned HTTP 200 for `/` and `/health`, with the expected application title and health JSON.
+The Taiga automation has been implemented and tested using mocked HTTP responses. Local validation confirms 25 stories, 93 points, 77 tasks, and five sprint allocations. Live synchronization awaits an approved apply with agreed dates and a Taiga account with the required permissions.
 
-The Phase 2 repository check confirmed that local Git is initialized on `main` and the initial commit remains pending after the earlier workspace index-write denial. The repository has no configured remote. Taiga setup and Jenkins configuration remain manual work for the proposed Sprint 1.
+MySQL migrations, authentication and authorization, student and subject management, attendance, marks and dashboards, and Jenkins remain subsequent implementation work.
+
+## Taiga automation
+
+From the workspace root, validate the local backlog and preview the existing project with an agreed Sprint 1 date. The token prompt uses hidden input.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.setup_taiga validate
+$SprintStart = Read-Host 'Enter the agreed Sprint 1 start date (YYYY-MM-DD)'
+.\.venv\Scripts\python.exe -m scripts.setup_taiga dry-run --start-date $SprintStart --duration-days 14 --prompt-token
+```
+
+See the [Taiga API integration guide](docs/agile/taiga-api-integration.md) for authentication, explicit apply approval, permitted updates, verification, and troubleshooting.

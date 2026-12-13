@@ -49,6 +49,8 @@ secrets.json
 credentials.json
 credentials.yml
 credentials.yaml
+taiga-api-dump*.json
+taiga-api-response*.json
 
 # Editor and OS files
 .vscode/
